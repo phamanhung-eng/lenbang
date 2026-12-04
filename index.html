@@ -236,7 +236,7 @@ body{background:var(--bg)}
 <div class="w">
 <div class="hd"><div class="logo">⚡</div><div><div class="kick">TRẢ BÀI CŨ · VUI MÀ HỌC</div><h1>LÊN BẢNG!</h1><p>Gọi bạn lên bảng, trả lời trắc nghiệm, tích điểm và quay quà bất ngờ.</p><div class="credit">Hùng Phạm · Góp một chút niềm vui cho lớp học</div></div><span class="deco d1">🎉</span><span class="deco d2">⭐</span><span class="deco d3">🏆</span></div>
 
-<div id="setup">
+<div id="setup"><div class="card" style="text-align:center"><button class="alt" onclick="testSound()">🔊 Bấm để thử âm thanh</button> <span class="hint" id="tsMsg"></span></div>
   <div class="card"><h3><span class="num">1</span>Chọn hình thức chơi</h3><div class="modes" id="mode"></div></div>
   <div class="grid2">
     <div class="card" id="sec1"></div>
@@ -534,6 +534,13 @@ function sfxRes(ok){
   if(G.mute)return;
   if(ok){[523,659,784,1046].forEach(function(f,i){setTimeout(function(){tone(f,0.25,"triangle",0.14)},i*110)})}
   else{tone(330,0.25,"sawtooth",0.14);setTimeout(function(){tone(220,0.35,"sawtooth",0.14)},160)}
+}
+function testSound(){
+  G.mute=false;save();
+  var c=ac();
+  if(!c){$("tsMsg").textContent="Trình duyệt này chưa hỗ trợ âm thanh";return}
+  sfxNext();
+  setTimeout(function(){$("tsMsg").textContent=(c.state=="running")?"Có tiếng rồi ✔ Bấm Bắt đầu nhé":"Chưa có tiếng, bấm thêm một lần nữa"},300);
 }
 function avBg(n){var h=0;for(var i=0;i<n.length;i++)h=(h*31+n.charCodeAt(i))%360;return "linear-gradient(135deg,hsl("+h+",85%,58%),hsl("+((h+50)%360)+",85%,48%))"}
 function clIn(v){G.cl=v.split(/[\n,;\t]+/).map(function(s){return s.trim()}).filter(function(s,i,a){return s&&a.indexOf(s)==i});G.classes[G.cur]=G.cl;save()}
@@ -867,6 +874,7 @@ function exp(){
 }
 function cp(){var t=$("xt");t.select();try{document.execCommand("copy")}catch(e){}}
 
+document.addEventListener("pointerdown",function(){try{ac()}catch(e){}},{once:true});
 G=load();R();
 </script>
 <script data-goatcounter="https://hungpham.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
